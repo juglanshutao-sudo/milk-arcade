@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f7f4e9">
+  <meta name="description" content="奶龙与肥嘟嘟的实时消除对决。组合直线炸弹、范围炸弹和魔力鸟，把连消得分变成攻击。">
+  <title>奶龙消消乐 · 奶家族对决</title>
+  <link rel="stylesheet" href="style.css">
+<script src="../offline-links.js"></script></head>
+<body>
+<div class="ambient a"></div><div class="ambient b"></div>
+<header>
+  <div class="header-start">
+    <a class="home-arrow" href="../" aria-label="返回游戏厅" title="返回游戏厅"><span aria-hidden="true">←</span></a>
+    <a class="brand" href="./"><span class="brand-icon" id="brandAvatar"></span><span>奶龙消消乐<small>MILK MATCH ARENA</small></span></a>
+  </div>
+  <div class="header-pill"><i></i> 实时消除对决</div>
+  <nav aria-label="游戏设置"><button id="sound" class="quiet" aria-label="开启音效">音效 关</button><button id="help" class="quiet">玩法说明 <span>↗</span></button></nav>
+</header>
+<main>
+  <section class="intro">
+    <div><p class="eyebrow">奶龙游戏厅 / MATCH DUEL</p><h1>连消一波<span>，</span>漂亮反击<span>。</span></h1><p class="lead">奶龙 VS 肥嘟嘟。眼力、手速，还有一点小策略。</p></div>
+    <div class="conversion"><span class="mini-tiles" aria-hidden="true">↔ ✹ ✦</span><b>消除得分 <span>→</span> 攻击伤害</b><small>每 10 分造成 1 点伤害</small></div>
+  </section>
+  <section class="duel-banner" aria-label="对战生命与剩余时间">
+    <div class="fighter player">
+      <div class="fighter-avatar" id="heroAvatar"></div>
+      <div class="fighter-info"><div class="fighter-name"><b>奶龙</b><span>YOU / 我方</span></div><div class="hp-track" id="playerHPTrack" role="progressbar" aria-label="奶龙生命值" aria-valuemin="0" aria-valuemax="1200" aria-valuenow="1200"><i id="playerHPBar"></i></div><div class="hp-caption"><span>生命值</span><b id="playerHP">1200 / 1200</b></div></div>
+    </div>
+    <div class="versus"><span id="stateTag">准备开战</span><b>VS</b><time id="clock">02:00</time></div>
+    <div class="fighter enemy">
+      <div class="fighter-info"><div class="fighter-name"><b>肥嘟嘟</b><span>CPU / 敌方</span></div><div class="hp-track" id="enemyHPTrack" role="progressbar" aria-label="肥嘟嘟生命值" aria-valuemin="0" aria-valuemax="1200" aria-valuenow="1200"><i id="enemyHPBar"></i></div><div class="hp-caption"><span>生命值</span><b id="enemyHP">1200 / 1200</b></div></div>
+      <div class="fighter-avatar enemy-avatar" id="enemyAvatar"></div>
+    </div>
+  </section>
+  <section class="battle-layout">
+    <div class="player-column">
+      <div class="board-heading"><div><span class="status-dot"></span><h2>我的棋盘</h2><span class="board-label">点击 / 滑动交换</span></div><div class="score-label">得分 <strong id="playerScore">0</strong></div></div>
+      <div class="combo-banner" id="comboBanner"><b class="combo-value" id="comboValue">READY</b><span class="combo-copy" id="comboCopy">连成三个，马上出击</span><small id="comboDetail">四连造炸弹 · 五连出魔力鸟</small></div>
+      <div class="board-shell player-shell"><div id="playerBoard" class="board" role="group" aria-label="我方七乘七消除棋盘"></div><div id="playerFloat" class="damage-pop" aria-hidden="true"></div><div class="board-corner" aria-hidden="true">✧</div></div>
+      <div class="board-tools"><button id="hint" class="tool-button"><span aria-hidden="true">⌕</span> 找个机会 <small id="hintCount">提示</small></button><button id="shuffle" class="tool-button"><span aria-hidden="true">⤨</span> 换个手气 <small id="shuffleCount">2 次</small></button><button id="pause" class="tool-button pause">Ⅱ <span>暂停</span></button></div>
+      <div class="input-note"><span>相邻交换 · 三个相同即可消除</span><span>方向键选块 / P 暂停</span></div>
+    </div>
+    <aside class="enemy-column">
+      <div class="board-heading"><div><span class="status-dot coral"></span><h2>肥嘟嘟的棋盘</h2></div><span class="cpu-badge" id="difficultyTag">标准电脑</span></div>
+      <div class="enemy-board-wrap"><div id="enemyBoard" class="board small" aria-label="电脑正在消除的棋盘"></div><div id="enemyFloat" class="damage-pop" aria-hidden="true"></div><div class="cpu-status"><span id="aiStatus">等待开始</span><div class="think-track"><i id="thinkBar"></i></div></div></div>
+      <div class="opponent-stats"><div><span>电脑得分</span><strong id="enemyScore">0</strong></div><div><span>电脑最高连消</span><strong id="enemyChain">0</strong></div></div>
+      <div class="skill-card"><div class="skill-heading"><span class="skill-symbol" aria-hidden="true">✺</span><div><h3>奶龙咆哮</h3><p>满能量释放 · 造成 120 点伤害</p></div></div><button id="skill" disabled><i id="energyFill"></i><span id="skillText">能量 0 / 100</span><b>SPACE ↗</b></button></div>
+      <div class="battle-feed"><div class="section-title"><h3>战斗速报</h3><span>LIVE</span></div><div id="feed"><p class="feed-empty">你的第一发攻击，就从三连开始。</p></div></div>
+    </aside>
+  </section>
+  <section class="special-guide" aria-label="特殊方块规则">
+    <div><i class="guide-line" aria-hidden="true">↔</i><span><b>四连 · 直线炸弹</b><small>横四消一行，竖四消一列</small></span></div>
+    <div><i class="guide-bomb" aria-hidden="true">✹</i><span><b>T / L 型 · 范围炸弹</b><small>引爆周围 3 × 3 区域</small></span></div>
+    <div><i class="guide-bird" aria-hidden="true">✦</i><span><b>直线五连 · 魔力鸟</b><small>交换后清除全盘同类方块</small></span></div>
+  </section>
+  <section class="family-strip"><div><span>今日出战</span><b>奶家族小队</b></div><div id="familyLegend" class="family-legend"></div><p>特殊方块 <b>连锁引爆</b><br>双方对战 <b>同一规则</b></p></section>
+  <footer><a href="../">← 返回游戏厅</a><span>奶龙消消乐 · 奶家族对决</span><button id="restart" class="text-button">重新开局 ↗</button></footer>
+</main>
+<div id="modal" class="modal"><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modalCard"></div></div>
+<div id="toast" class="toast" role="status"></div><div id="announcer" class="sr-only" aria-live="polite"></div>
+<script src="../assets.js"></script><script src="engine.js"></script><script src="game.js"></script>
+</body></html>
